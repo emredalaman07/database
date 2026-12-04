@@ -35,12 +35,5 @@ Requires Python 3.x (no third-party packages).
 
 2. Run the script:
    ```bash
-   python database/database.py commands.txt
+   python database.py commands.txt
    ```
-
-## Project Structure
-
-```text
-database/
-└── database.py    # Command parser, CRUD/JOIN handlers, and dynamic ASCII table formatter
-```
