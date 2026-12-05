@@ -1,0 +1,47 @@
+CREATE_TABLE employees id,name,department,city,level
+CREATE_TABLE projects emp_id,project,status
+CREATE_TABLE offices city,address
+INSERT employees 1,Emre Dalaman,Software,Ankara,Junior
+INSERT employees 2,Zeynep Kaya,Software,Istanbul,Senior
+INSERT employees 3,Mehmet Can Yilmaz,Hardware,Ankara,Senior
+INSERT employees 4,Elif Demir,Software,Ankara,Senior
+INSERT employees 5,Ali Veli,Test,Izmir,Junior
+INSERT employees 6,Ayse Sahin,Software,Ankara,Junior
+INSERT projects 1,Radar Signal Processing,Active
+INSERT projects 4,Radar Signal Processing,Active
+INSERT projects 4,Secure Comms Gateway,Done
+INSERT projects 9,Ghost Project,Active
+INSERT offices Ankara,Macunkoy Campus
+INSERT offices Istanbul,Teknopark
+SELECT employees name,level WHERE {"department": "Software", "city": "Ankara"}
+SELECT employees * WHERE {"department": "Software", "city": "Ankara", "level": "Senior"}
+SELECT employees name WHERE {"department": "Finance"}
+SELECT employees name,city WHERE {}
+SELECT employees salary WHERE {"id": "1"}
+SELECT employees name WHERE {"salary": "1000"}
+SELECT interns name WHERE {"id": "1"}
+COUNT employees WHERE {"department": "Software", "level": "Junior"}
+COUNT employees WHERE {"id": 3}
+COUNT employees WHERE {"bonus": "yes"}
+COUNT interns WHERE *
+UPDATE employees {"level": "Mid", "city": "Remote"} WHERE {"department": "Software", "level": "Junior"}
+UPDATE employees {"level": "Lead"} WHERE {"name": "Nobody"}
+UPDATE employees {"salary": "9999"} WHERE {"id": "2"}
+UPDATE employees {"level": "Lead"} WHERE {"team": "A"}
+UPDATE interns {"level": "Lead"} WHERE {"id": "1"}
+JOIN employees,projects ON id
+JOIN employees,projects ON emp_id
+JOIN employees,offices ON city
+JOIN employees,interns ON id
+JOIN interns,employees ON id
+DELETE employees WHERE {"city": "Remote"}
+DELETE employees WHERE {"department": "Marketing"}
+DELETE employees WHERE {"age": "30"}
+DELETE interns WHERE {"id": "1"}
+DELETE interns
+COUNT employees WHERE *
+DELETE projects
+JOIN employees,offices ON city
+INSERT projects 3,Embedded Firmware,Active
+COUNT projects WHERE *
+SELECT projects * WHERE {"status": "Active"}

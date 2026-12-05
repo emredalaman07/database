@@ -23,17 +23,48 @@ A command-driven in-memory relational database engine written in Python using on
 
 Requires Python 3.x (no third-party packages).
 
-1. Create an input file (for example `commands.txt`):
-   ```text
-   CREATE_TABLE users id,name,department
-   INSERT users 1,Emre,Engineering
-   INSERT users 2,Deniz,Operations
-   SELECT users name,department WHERE {"id": "1"}
-   UPDATE users {"department": "Security"} WHERE {"name": "Emre"}
-   COUNT users WHERE *
-   ```
+```bash
+python database.py sample_input.txt
+```
 
-2. Run the script:
-   ```bash
-   python database.py commands.txt
-   ```
+On Windows, use the Python launcher if `python` is not on your `PATH`:
+
+```powershell
+py database.py sample_input.txt
+```
+
+To save the output to a file:
+
+```bash
+python database.py sample_input.txt > output.txt
+```
+
+## Example
+
+```text
+CREATE_TABLE employees id,name,department,city,level
+INSERT employees 1,Emre Dalaman,Software,Ankara,Junior
+INSERT employees 2,Zeynep Kaya,Software,Istanbul,Senior
+SELECT employees name,level WHERE {"department": "Software", "city": "Ankara"}
+UPDATE employees {"level": "Mid"} WHERE {"name": "Emre Dalaman"}
+COUNT employees WHERE *
+```
+
+[`sample_input.txt`](sample_input.txt) contains a longer scenario covering all seven commands, multi-condition filters, multi-column updates, one-to-many joins, and error cases (missing tables and columns).
+
+## Input Rules
+
+- Separate `INSERT` values and column lists with commas and no extra spaces (`1,Emre`, not `1, Emre`). Values may contain spaces (`Computer Engineering`).
+- `WHERE` conditions must be valid JSON with double quotes (`{"id": "1"}`). Multiple keys are combined with `AND`.
+- `SELECT` and `COUNT` always require a `WHERE` clause. Use `WHERE *` with `COUNT` to count all rows, or `WHERE {}` with `SELECT` to return every row.
+- `JOIN` requires the join column to have the same name in both tables.
+- All values are stored as strings; numeric JSON values such as `{"id": 1}` are compared as `"1"`.
+- Commands referencing a missing table or column print an error message and leave the data unchanged.
+
+## Project Structure
+
+```text
+database/
+├── database.py        # Command parser, CRUD/JOIN handlers, and dynamic ASCII table formatter
+└── sample_input.txt   # Example command file covering all operations and error cases
+```
