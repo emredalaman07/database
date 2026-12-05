@@ -42,15 +42,15 @@ python database.py sample_input.txt > output.txt
 ## Example
 
 ```text
-CREATE_TABLE employees id,name,department,city,level
-INSERT employees 1,Emre Dalaman,Software,Ankara,Junior
-INSERT employees 2,Zeynep Kaya,Software,Istanbul,Senior
-SELECT employees name,level WHERE {"department": "Software", "city": "Ankara"}
-UPDATE employees {"level": "Mid"} WHERE {"name": "Emre Dalaman"}
-COUNT employees WHERE *
+CREATE_TABLE plants id,name,country,type,status
+INSERT plants 1,Wollemi Pine,Australia,Tree,Critically Endangered
+INSERT plants 2,Oriental Sweetgum,Turkey,Tree,Endangered
+SELECT plants name,status WHERE {"type": "Tree", "country": "Turkey"}
+UPDATE plants {"status": "Vulnerable"} WHERE {"name": "Oriental Sweetgum"}
+COUNT plants WHERE *
 ```
 
-[`sample_input.txt`](sample_input.txt) contains a longer scenario covering all seven commands, multi-condition filters, multi-column updates, one-to-many joins, and error cases (missing tables and columns).
+[`sample_input.txt`](sample_input.txt) contains a longer rare-plant conservation scenario (plants, seed bank records, and countries) covering all seven commands, multi-condition filters, multi-column updates, one-to-many joins, and error cases (missing tables and columns).
 
 ## Input Rules
 

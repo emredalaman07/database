@@ -1,47 +1,50 @@
-CREATE_TABLE employees id,name,department,city,level
-CREATE_TABLE projects emp_id,project,status
-CREATE_TABLE offices city,address
-INSERT employees 1,Emre Dalaman,Software,Ankara,Junior
-INSERT employees 2,Zeynep Kaya,Software,Istanbul,Senior
-INSERT employees 3,Mehmet Can Yilmaz,Hardware,Ankara,Senior
-INSERT employees 4,Elif Demir,Software,Ankara,Senior
-INSERT employees 5,Ali Veli,Test,Izmir,Junior
-INSERT employees 6,Ayse Sahin,Software,Ankara,Junior
-INSERT projects 1,Radar Signal Processing,Active
-INSERT projects 4,Radar Signal Processing,Active
-INSERT projects 4,Secure Comms Gateway,Done
-INSERT projects 9,Ghost Project,Active
-INSERT offices Ankara,Macunkoy Campus
-INSERT offices Istanbul,Teknopark
-SELECT employees name,level WHERE {"department": "Software", "city": "Ankara"}
-SELECT employees * WHERE {"department": "Software", "city": "Ankara", "level": "Senior"}
-SELECT employees name WHERE {"department": "Finance"}
-SELECT employees name,city WHERE {}
-SELECT employees salary WHERE {"id": "1"}
-SELECT employees name WHERE {"salary": "1000"}
-SELECT interns name WHERE {"id": "1"}
-COUNT employees WHERE {"department": "Software", "level": "Junior"}
-COUNT employees WHERE {"id": 3}
-COUNT employees WHERE {"bonus": "yes"}
-COUNT interns WHERE *
-UPDATE employees {"level": "Mid", "city": "Remote"} WHERE {"department": "Software", "level": "Junior"}
-UPDATE employees {"level": "Lead"} WHERE {"name": "Nobody"}
-UPDATE employees {"salary": "9999"} WHERE {"id": "2"}
-UPDATE employees {"level": "Lead"} WHERE {"team": "A"}
-UPDATE interns {"level": "Lead"} WHERE {"id": "1"}
-JOIN employees,projects ON id
-JOIN employees,projects ON emp_id
-JOIN employees,offices ON city
-JOIN employees,interns ON id
-JOIN interns,employees ON id
-DELETE employees WHERE {"city": "Remote"}
-DELETE employees WHERE {"department": "Marketing"}
-DELETE employees WHERE {"age": "30"}
-DELETE interns WHERE {"id": "1"}
-DELETE interns
-COUNT employees WHERE *
-DELETE projects
-JOIN employees,offices ON city
-INSERT projects 3,Embedded Firmware,Active
-COUNT projects WHERE *
-SELECT projects * WHERE {"status": "Active"}
+CREATE_TABLE plants id,name,country,type,status
+CREATE_TABLE seed_bank id,vault,seed_count
+CREATE_TABLE countries country,continent
+CREATE_TABLE field_surveys plant_id,region,year
+INSERT plants 1,Wollemi Pine,Australia,Tree,Critically Endangered
+INSERT plants 2,Corpse Flower,Indonesia,Herb,Endangered
+INSERT plants 3,Oriental Sweetgum,Turkey,Tree,Endangered
+INSERT plants 4,Jade Vine,Philippines,Vine,Vulnerable
+INSERT plants 5,Venus Flytrap,USA,Carnivorous,Vulnerable
+INSERT plants 6,Attenborough Pitcher Plant,Philippines,Carnivorous,Critically Endangered
+INSERT seed_bank 1,Svalbard Global Seed Vault,1200
+INSERT seed_bank 3,Svalbard Global Seed Vault,800
+INSERT seed_bank 3,Millennium Seed Bank,450
+INSERT seed_bank 9,Unknown Vault,10
+INSERT countries Turkey,Asia
+INSERT countries Philippines,Asia
+INSERT countries Australia,Oceania
+INSERT field_surveys 3,Mugla,2025
+SELECT plants name,status WHERE {"country": "Philippines"}
+SELECT plants * WHERE {"type": "Carnivorous", "status": "Critically Endangered"}
+SELECT plants name WHERE {"status": "Extinct"}
+SELECT plants name,country WHERE {}
+SELECT plants height WHERE {"id": "1"}
+SELECT plants name WHERE {"color": "Red"}
+SELECT greenhouse name WHERE {"id": "1"}
+COUNT plants WHERE {"type": "Tree", "status": "Endangered"}
+COUNT plants WHERE {"id": 5}
+COUNT plants WHERE {"family": "Orchidaceae"}
+COUNT greenhouse WHERE *
+UPDATE plants {"status": "Endangered", "type": "Climbing Vine"} WHERE {"country": "Philippines", "status": "Vulnerable"}
+UPDATE plants {"status": "Extinct"} WHERE {"name": "Dodo Tree"}
+UPDATE plants {"height": "40m"} WHERE {"id": "1"}
+UPDATE plants {"status": "Stable"} WHERE {"genus": "Nepenthes"}
+UPDATE greenhouse {"status": "Stable"} WHERE {"id": "1"}
+JOIN plants,seed_bank ON id
+JOIN plants,countries ON country
+JOIN plants,field_surveys ON id
+JOIN plants,greenhouse ON id
+JOIN greenhouse,plants ON id
+DELETE plants WHERE {"continent": "Asia"}
+DELETE plants WHERE {"status": "Extinct"}
+DELETE plants WHERE {"status": "Critically Endangered"}
+DELETE greenhouse WHERE {"id": "1"}
+DELETE greenhouse
+COUNT plants WHERE *
+DELETE seed_bank
+JOIN plants,seed_bank ON id
+INSERT seed_bank 2,Bogor Botanical Garden,300
+COUNT seed_bank WHERE *
+SELECT seed_bank * WHERE {"id": "2"}
